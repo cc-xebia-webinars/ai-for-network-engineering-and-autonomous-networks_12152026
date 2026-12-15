@@ -1,0 +1,9 @@
+# The limits Level 4 works inside. Anything outside them goes to a person.
+max_devices_per_change: 1
+
+change_freeze:
+  dc1-leaf2: optic replacement scheduled, ticket CHG-1042
+
+verify_before_change: true
+verify_after_change: true
+rollback_on_failure: true

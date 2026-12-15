@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# The sample data, charts, and plans are generated when you run the commands in the README.
+data/
+output/
+plans/
+*.db
+
+# Claude Code saves "don't ask again" approvals here. They're personal, so they stay out of git.
+.claude/settings.local.json

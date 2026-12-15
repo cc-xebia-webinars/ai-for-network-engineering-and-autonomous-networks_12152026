@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# The sample telemetry database and the charts are generated the first time a command needs them.
+data/
+output/
+*.db
+
+# Claude Code saves "don't ask again" approvals here. They're personal, so they stay out of git.
+.claude/settings.local.json

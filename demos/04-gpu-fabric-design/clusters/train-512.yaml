@@ -1,0 +1,19 @@
+# A 512-GPU training cluster, built as a non-blocking (1:1) two-tier fabric.
+name: train-512
+
+# Servers in the cluster. Each one is a GPU node with its own set of NICs.
+servers: 64
+
+# GPUs per server. Each GPU has its own NIC, and GPU number k on every server is wired to
+# "rail" k, so a server has one cable to each of eight different leaf switches.
+gpus_per_server: 8
+
+# Speed of each GPU's NIC in Gbps. Collective traffic runs at close to this rate per GPU.
+nic_gbps: 400
+
+# Ports on every leaf and spine switch. 64 x 400G is a 51.2 Tbps switch.
+switch_ports: 64
+
+# Leaf downlinks (to GPUs) compared with uplinks (to spines). 1 means 1:1, so the leaf has
+# as much uplink capacity as it has GPU-facing capacity and can't be the bottleneck.
+oversubscription: 1

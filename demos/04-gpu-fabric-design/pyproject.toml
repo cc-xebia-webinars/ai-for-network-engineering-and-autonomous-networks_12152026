@@ -1,0 +1,29 @@
+[project]
+name = "demo-04-gpu-fabric-design"
+version = "1.0.0"
+description = "Size a rail-optimized GPU fabric and simulate how routing and placement change an all-reduce step."
+requires-python = "==3.14.*"
+dependencies = [
+    "matplotlib==3.11.2",
+    "mcp==2.3.0",
+    "numpy==2.5.5",
+    "pyyaml==6.0.4",
+    "rich==15.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+# The demo runs in place from this folder, so there's nothing to build or install.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

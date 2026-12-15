@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "claudeMdExcludes": [
+    "**/!(0[1-4]-*)/CLAUDE.md",
+    "**/!(0[1-4]-*)/AGENTS.md"
+  ],
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(uv run python -m netwatch.*)",
+      "PowerShell(uv run python -m netwatch.*)",
+      "Bash(uv run pytest *)",
+      "PowerShell(uv run pytest *)",
+      "mcp__netwatch"
+    ],
+    "deny": [
+      "Read(./README.md)",
+      "Read(./netwatch/scenario.py)",
+      "Read(./netwatch/seed.py)",
+      "Read(./netwatch/thresholds.py)",
+      "Read(./netwatch/baseline.py)",
+      "Read(./netwatch/detect.py)",
+      "Read(./netwatch/correlate.py)",
+      "Read(./netwatch/scoring.py)",
+      "Read(./tests/**)",
+      "Read(./data/**)",
+      "Read(./output/**)",
+      "Bash(uv run python -m netwatch.thresholds*)",
+      "PowerShell(uv run python -m netwatch.thresholds*)",
+      "Bash(uv run python -m netwatch.baseline*)",
+      "PowerShell(uv run python -m netwatch.baseline*)",
+      "Bash(uv run python -m netwatch.detect*)",
+      "PowerShell(uv run python -m netwatch.detect*)",
+      "Bash(uv run python -m netwatch.correlate*)",
+      "PowerShell(uv run python -m netwatch.correlate*)"
+    ]
+  }
+}

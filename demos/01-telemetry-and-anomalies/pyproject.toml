@@ -1,0 +1,31 @@
+[project]
+name = "demo-01-telemetry-and-anomalies"
+version = "1.0.0"
+description = "Demo 1: clean network telemetry, learn baselines, detect anomalies, and ask Claude about them"
+requires-python = "==3.14.*"
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scikit-learn==1.9.1",
+    "matplotlib==3.11.2",
+    "networkx==3.7",
+    "rich==15.0.0",
+    "mcp==2.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+# The demo runs in place from this folder, so there's nothing to build or install.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

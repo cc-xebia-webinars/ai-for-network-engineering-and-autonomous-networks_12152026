@@ -1,0 +1,24 @@
+# What the dc1 fabric must do. Nothing here says how.
+# Unless a reachability intent allows it, segments can't reach each other.
+site: dc1
+
+reachability:
+  - name: web-to-app
+    from: web
+    to: app
+    service: tcp/8080
+  - name: app-to-payments
+    from: app
+    to: payments
+    service: tcp/5432
+
+isolation:
+  - name: dev-never-reaches-payments
+    from: dev
+    to: payments
+
+resilience:
+  min_uplinks_per_leaf: 2
+
+capacity:
+  max_uplink_utilization_pct: 70

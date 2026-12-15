@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "aifabric": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "-m", "aifabric.server"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

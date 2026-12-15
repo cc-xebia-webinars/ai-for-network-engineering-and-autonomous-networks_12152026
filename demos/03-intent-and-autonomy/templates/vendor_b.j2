@@ -1,0 +1,34 @@
+# {{ hostname }} - generated from intent, do not edit by hand
+set system host-name {{ hostname }}
+set routing-options router-id {{ loopback }}
+set routing-options autonomous-system {{ asn }}
+{% for s in segments %}
+set vlans {{ s.name }} vlan-id {{ s.vlan }}
+set vlans {{ s.name }} l3-interface irb.{{ s.vlan }}
+set interfaces irb unit {{ s.vlan }} family inet address {{ s.gateway }}/24
+set interfaces irb unit {{ s.vlan }} family inet filter input {{ s.acl }}
+{% endfor %}
+{% for p in ports %}
+set interfaces {{ p.name }} description "{{ p.description }}"
+{% endfor %}
+{% for s in segments %}
+{% for r in s.rules %}
+{% if r.src != 'any' %}
+set firewall family inet filter {{ s.acl }} term {{ r.seq }} from source-address {{ r.src }}
+{% endif %}
+{% if r.dst != 'any' %}
+set firewall family inet filter {{ s.acl }} term {{ r.seq }} from destination-address {{ r.dst }}
+{% endif %}
+{% if r.proto != 'ip' %}
+set firewall family inet filter {{ s.acl }} term {{ r.seq }} from protocol {{ r.proto }}
+{% endif %}
+{% if r.port %}
+set firewall family inet filter {{ s.acl }} term {{ r.seq }} from destination-port {{ r.port }}
+{% endif %}
+set firewall family inet filter {{ s.acl }} term {{ r.seq }} then {{ 'accept' if r.action == 'permit' else 'discard' }}
+{% endfor %}
+{% endfor %}
+{% for n in neighbors %}
+set protocols bgp group underlay neighbor {{ n.ip }} peer-as {{ n.asn }}
+set protocols bgp group underlay neighbor {{ n.ip }} description {{ n.peer }}
+{% endfor %}

@@ -1,0 +1,30 @@
+[project]
+name = "demo-03-intent-and-autonomy"
+version = "1.0.0"
+description = "Declare network intent, verify it before deploy, and watch a closed loop fix drift at autonomy levels 2, 3, and 4."
+requires-python = "==3.14.*"
+dependencies = [
+    "jinja2==3.1.6",
+    "mcp==2.3.0",
+    "networkx==3.7",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.4",
+    "rich==15.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+# The demo runs in place from this folder, so there's nothing to build or install.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

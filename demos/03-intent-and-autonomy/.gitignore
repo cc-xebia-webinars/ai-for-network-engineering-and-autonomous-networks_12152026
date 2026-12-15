@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Generated when you run the demo: the compiled configs, the simulated running
+# network and audit log, and any charts or databases.
+build/
+data/
+output/
+*.db
+
+# Claude Code saves "don't ask again" approvals here. They're personal, so they stay out of git.
+.claude/settings.local.json

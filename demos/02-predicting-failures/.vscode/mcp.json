@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "optics": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "-m", "optics.server"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

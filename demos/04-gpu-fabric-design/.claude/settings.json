@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "claudeMdExcludes": [
+    "**/!(0[1-4]-*)/CLAUDE.md",
+    "**/!(0[1-4]-*)/AGENTS.md"
+  ],
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(uv run python -m aifabric.*)",
+      "PowerShell(uv run python -m aifabric.*)",
+      "Bash(uv run pytest *)",
+      "PowerShell(uv run pytest *)",
+      "mcp__aifabric"
+    ],
+    "deny": [
+      "Read(./README.md)"
+    ]
+  }
+}

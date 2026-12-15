@@ -1,0 +1,37 @@
+! {{ hostname }} - generated from intent, do not edit by hand
+hostname {{ hostname }}
+!
+{% for s in segments %}
+vlan {{ s.vlan }}
+ name {{ s.name }}
+!
+{% endfor %}
+{% for s in segments %}
+interface Vlan{{ s.vlan }}
+ description {{ s.name }} gateway
+ ip address {{ s.gateway }}/24
+ ip access-group {{ s.acl }} in
+ no shutdown
+!
+{% endfor %}
+{% for p in ports %}
+interface {{ p.name }}
+ description {{ p.description }}
+ no switchport
+ no shutdown
+!
+{% endfor %}
+{% for s in segments %}
+ip access-list {{ s.acl }}
+{% for r in s.rules %}
+ {{ r.seq }} {{ r.action }} {{ r.proto }} {{ r.src }} {{ r.dst }}{{ ' eq ' ~ r.port if r.port else '' }}
+{% endfor %}
+!
+{% endfor %}
+router bgp {{ asn }}
+ router-id {{ loopback }}
+{% for n in neighbors %}
+ neighbor {{ n.ip }} remote-as {{ n.asn }}
+ neighbor {{ n.ip }} description {{ n.peer }}
+{% endfor %}
+!

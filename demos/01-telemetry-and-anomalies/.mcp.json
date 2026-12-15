@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "netwatch": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "-m", "netwatch.server"]
+    }
+  }
+}

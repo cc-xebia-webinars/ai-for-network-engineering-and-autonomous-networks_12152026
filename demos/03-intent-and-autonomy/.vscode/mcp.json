@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "ibn": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "-m", "ibn.server"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}
